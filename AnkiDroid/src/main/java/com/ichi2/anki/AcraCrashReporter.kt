@@ -124,7 +124,7 @@ private object AcraCrashReporter : CrashReporter {
                     HttpSenderConfigurationBuilder()
                         .withHttpMethod(HttpSender.Method.PUT)
                         .withUri(BuildConfig.ACRA_URL)
-                        .withEnabled(true)
+                        .withEnabled(BuildConfig.TELEMETRY_ENABLED) // WeaveCards: never send
                         .build(),
                     ToastConfigurationBuilder()
                         .withText(toastText)
@@ -163,7 +163,8 @@ private object AcraCrashReporter : CrashReporter {
         toastText = ToastType.AUTO_TOAST.getToastMessage(application)
 
         // Setup logging and crash reporting
-        if (BuildConfig.DEBUG) {
+        // WeaveCards: reporting always off when telemetry is disabled
+        if (BuildConfig.DEBUG || !BuildConfig.TELEMETRY_ENABLED) {
             setDebugACRAConfig(application.sharedPrefs())
         } else {
             setProductionACRAConfig(application.sharedPrefs())

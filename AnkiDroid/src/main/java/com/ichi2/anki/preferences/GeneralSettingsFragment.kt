@@ -7,6 +7,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.preference.ListPreference
 import androidx.preference.SwitchPreferenceCompat
 import anki.config.ConfigKey
+import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CollectionManager.withCol
@@ -54,6 +55,9 @@ class GeneralSettingsFragment : SettingsFragment() {
         requirePreference<ListPreference>(R.string.error_reporting_mode_key).setOnPreferenceChangeListener { newValue ->
             CrashReportService.onPreferenceChanged(requireContext(), newValue)
         }
+        // WeaveCards: hide reporting/analytics settings when telemetry is disabled
+        requirePreference<ListPreference>(R.string.error_reporting_mode_key).isVisible = BuildConfig.TELEMETRY_ENABLED
+        requirePreference<SwitchPreferenceCompat>(R.string.analytics_opt_in_key).isVisible = BuildConfig.TELEMETRY_ENABLED
         // Anki card context menu
         requirePreference<SwitchPreferenceCompat>(R.string.anki_card_external_context_menu_key).apply {
             title = getString(R.string.card_browser_enable_external_context_menu, getString(R.string.context_menu_anki_card_label))
