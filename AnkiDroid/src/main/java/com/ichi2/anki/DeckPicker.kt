@@ -1859,7 +1859,7 @@ open class DeckPicker :
         } else if (skip < 2 && !InitialActivity.isLatestVersion(preferences)) {
             Timber.i("AnkiDroid is being updated and a collection already exists.")
             // The user might appreciate us now, see if they will help us get better?
-            // WeaveCards: no analytics prompt when telemetry is disabled
+            // MixRecall: no analytics prompt when telemetry is disabled
             if (BuildConfig.TELEMETRY_ENABLED && !preferences.contains(AnkiDroidUsageAnalytics.ANALYTICS_OPTIN_KEY)) {
                 displayAnalyticsOptInDialog()
             }

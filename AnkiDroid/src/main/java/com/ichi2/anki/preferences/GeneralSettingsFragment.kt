@@ -55,7 +55,7 @@ class GeneralSettingsFragment : SettingsFragment() {
         requirePreference<ListPreference>(R.string.error_reporting_mode_key).setOnPreferenceChangeListener { newValue ->
             CrashReportService.onPreferenceChanged(requireContext(), newValue)
         }
-        // WeaveCards: hide reporting/analytics settings when telemetry is disabled
+        // MixRecall: hide reporting/analytics settings when telemetry is disabled
         requirePreference<ListPreference>(R.string.error_reporting_mode_key).isVisible = BuildConfig.TELEMETRY_ENABLED
         requirePreference<SwitchPreferenceCompat>(R.string.analytics_opt_in_key).isVisible = BuildConfig.TELEMETRY_ENABLED
         // Anki card context menu

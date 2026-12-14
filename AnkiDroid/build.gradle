@@ -83,7 +83,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.javierdlrm.weavecards" // WeaveCards: own app ID, installs alongside AnkiDroid
+        applicationId = "com.javierdlrm.mixrecall" // MixRecall: own app ID, installs alongside AnkiDroid
         buildConfigField "Boolean", "CI", (System.getenv("CI") == "true").toString()
         buildConfigField "String", "ACRA_URL", '"https://ankidroid.org/acra/report"'
         buildConfigField "String", "BACKEND_VERSION", "\"${libs.versions.ankiBackend.get()}\""
@@ -92,8 +92,8 @@ android {
         buildConfigField "long", "BUILD_TIME", buildTimeMillis.get()
         // whether UI elements linking to external donation pages are shown ('play' hides them)
         buildConfigField "Boolean", "SHOW_DONATE_LINKS", "true"
-        resValue "string", "app_name", "WeaveCards" // WeaveCards: app name
-        // WeaveCards: crash reports and analytics would go to AnkiDroid's servers, so they are off
+        resValue "string", "app_name", "MixRecall" // MixRecall: app name
+        // MixRecall: crash reports and analytics would go to AnkiDroid's servers, so they are off
         buildConfigField "Boolean", "TELEMETRY_ENABLED", "false"
 
         // The version number is of the form:

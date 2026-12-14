@@ -367,7 +367,7 @@ class DeckPickerTest : RobolectricTest() {
                     DeckPickerEx::class.java,
                     Intent(),
                 )
-            // WeaveCards: the opt-in is only offered when telemetry is enabled
+            // MixRecall: the opt-in is only offered when telemetry is enabled
             assertThat(
                 "Analytics opt-in should be displayed only if telemetry is enabled",
                 d.displayedAnalyticsOptIn,

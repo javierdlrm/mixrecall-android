@@ -134,7 +134,7 @@ internal object AnkiDroidUsageAnalytics : UsageAnalytics {
                     apiSecret = BuildConfig.ANALYTICS_API_KEY
                     appName = analyticsContext.getString(R.string.app_name)
                     appVersion = BuildConfig.VERSION_NAME
-                    enabled = optIn && BuildConfig.TELEMETRY_ENABLED // WeaveCards: never send
+                    enabled = optIn && BuildConfig.TELEMETRY_ENABLED // MixRecall: never send
                     samplePercentage = getAnalyticsSamplePercentage(analyticsContext)
                     // debug builds hit GA's validation endpoint, which checks the payload
                     // but records nothing, keeping development traffic out of the property
